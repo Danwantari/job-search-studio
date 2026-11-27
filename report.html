@@ -5,30 +5,38 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Weekly Report · Job Search Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Inter:wght@400;600;650&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 </head>
-<body data-page="report">
-<div class="ribbon">Concept project &nbsp;·&nbsp; <b>All data on this site is sample data</b> &nbsp;·&nbsp; Not a Y-Axis product</div>
-<nav class="nav" id="nav"></nav>
+<body data-page="report" data-shell="app">
+<div class="ribbon">Concept project &nbsp;/&nbsp; <b>All data is sample data</b> &nbsp;/&nbsp; Not a Y-Axis product</div>
+<div class="app">
+<aside class="side" id="nav"></aside>
+<main class="main">
 
-<header class="wrap section">
-  <h1>Weekly report</h1>
-  <p class="lead">The client's weekly summary. AI drafts it from the week's real activity; a consultant reads, edits if needed, and approves before the client sees it.</p>
-  <div class="mt-16">
-    <label for="client-pick" style="margin-top:0;">Report for</label>
-    <select id="client-pick" style="max-width:340px;"></select>
+<div class="pagehead">
+  <div>
+    <p class="crumb">Client / Weekly report</p>
+    <h1>Weekly report</h1>
+    <p class="sub">Drafted from the week's real activity. A consultant reads, edits if needed, and approves before the client sees it.</p>
   </div>
-</header>
+  <div style="min-width:300px;">
+    <label for="client-pick" style="margin-top:0;">Report for</label>
+    <select id="client-pick"></select>
+  </div>
+</div>
 
-<section class="wrap section">
-  <div class="report-box" id="report"></div>
-  <button class="btn" id="approve-btn">Approve and send to client</button>
-  <button class="btn secondary" id="edit-btn" style="margin-left:10px;">Request edits</button>
-  <div class="approved-banner" id="approved">Approved by the consultant (sample action). The client now sees this version on their dashboard.</div>
-</section>
+<div class="sheet" id="report"></div>
+
+<div class="toolbar">
+  <button class="btn accent" id="approve-btn" style="margin-top:0;">Approve and send to client</button>
+  <button class="btn ghost" id="edit-btn" style="margin-top:0;">Request edits</button>
+</div>
+<div class="stamp" id="approved">Approved by consultant · Sample action · Client sees this version</div>
 
 <div id="footer"></div>
+</main>
+</div>
 <script src="assets/data.js"></script>
 <script src="assets/app.js"></script>
 <script>
@@ -51,9 +59,8 @@
     var stuck = apps.filter(function (a) { return a.stage !== "Offer" && JSS.daysSince(a.lastUpdate) > 7; });
     var rate = JSS.replyRate(apps);
 
-    var html = '<div class="ai-label">Drafted by AI from this week\'s activity. Consultant reviews before sending.</div>'
-      + '<h3 class="serif" style="font-size:1.25rem;">Week of 18 to 24 Nov 2026 · ' + client.name + "</h3>"
-      + '<p class="small muted">' + client.role + " · targeting " + client.target + " · " + client.package + "</p>"
+    var html = '<span class="ai-label">Drafted by AI from this week\'s activity. Consultant reviews before sending.</span>'
+      + '<div class="meta">WEEK OF 18 TO 24 NOV 2026 &nbsp;·&nbsp; ' + client.name.toUpperCase() + " &nbsp;·&nbsp; " + client.role.toUpperCase() + " &nbsp;·&nbsp; TARGET " + client.target.toUpperCase() + " &nbsp;·&nbsp; " + client.package.toUpperCase() + "</div>"
       + "<h3>What happened</h3>"
       + "<p>" + weekApplied.length + " new application" + (weekApplied.length === 1 ? "" : "s") + " sent this week. "
       + replies.length + " of " + apps.length + " total applications have had a reply or better (reply rate " + rate + "%). "
@@ -61,7 +68,7 @@
       + (stuck.length ? stuck.length + " application" + (stuck.length === 1 ? " has" : "s have") + " had no update in over a week and " + (stuck.length === 1 ? "is" : "are") + " being followed up." : "Nothing is stuck right now.") + "</p>"
       + "<h3>Next week</h3>"
       + "<p>" + nextActions(client, apps, stuck) + "</p>"
-      + '<div class="callout small">Plain expectation reminder: we run applications, outreach and prep. Outcomes depend on the market and your profile, and no service can promise a job.</div>';
+      + '<div class="callout">Plain expectation reminder: we run applications, outreach and prep. Outcomes depend on the market and your profile, and no service can promise a job.</div>';
 
     document.getElementById("report").innerHTML = html;
   }

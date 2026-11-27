@@ -5,22 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Free Profile Check · Job Search Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Inter:wght@400;600;650&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 </head>
-<body data-page="check">
-<div class="ribbon">Concept project &nbsp;·&nbsp; <b>All data on this site is sample data</b> &nbsp;·&nbsp; Not a Y-Axis product</div>
-<nav class="nav" id="nav"></nav>
+<body data-page="check" data-shell="public">
+<div class="ribbon">Concept project &nbsp;/&nbsp; <b>All data is sample data</b> &nbsp;/&nbsp; Not a Y-Axis product</div>
+<header class="top"><div class="wrap top-inner" id="nav"></div></header>
 
-<header class="wrap section">
-  <h1>Free profile check</h1>
-  <p class="lead">Six questions. You see your score and your next steps first. We ask for your phone number only if you want a counsellor to call.</p>
-</header>
+<section class="wrap" style="padding-top:44px; padding-bottom:8px;">
+  <p class="kicker">Free profile check</p>
+  <h1>Six questions. Score first. Phone number after.</h1>
+  <p class="muted" style="max-width:600px;">You see your readiness score and your next steps before we ask for anything. The phone field is optional and only used for a counsellor call.</p>
+</section>
 
-<section class="wrap section">
-  <div class="grid grid-2">
-    <div class="card">
-      <h3>Your details</h3>
+<section class="wrap sec" style="border-bottom:none;">
+  <div class="cols">
+    <div>
       <form id="check-form">
         <label for="q-role">Your role</label>
         <select id="q-role">
@@ -73,44 +73,40 @@
           <option value="0">Just exploring</option>
         </select>
 
-        <button type="submit" class="btn">See my score</button>
+        <button type="submit" class="btn accent">See my score</button>
       </form>
     </div>
 
     <div>
-      <div class="card hidden" id="score-card">
-        <div class="ai-label">Drafted by AI, reviewed by a counsellor before it is shared</div>
-        <div class="score-card">
-          <div><span class="score-num" id="score-num">0</span><span class="score-of"> / 100</span></div>
-          <div>
-            <h3 id="score-title">Your readiness score</h3>
-            <p class="muted small" id="score-band"></p>
-          </div>
+      <div class="hidden" id="score-card">
+        <span class="ai-label">Drafted by AI, reviewed by a counsellor before it is shared</span>
+        <div class="score-big"><span id="score-num">0</span><small> /100</small></div>
+        <div class="score-rule"></div>
+        <p class="mono small" style="letter-spacing:0.05em; text-transform:uppercase; color:var(--ink2);" id="score-band"></p>
+        <p id="score-explain" class="small"></p>
+        <h3 class="mt-16">Next 3 steps</h3>
+        <div id="score-steps" class="small"></div>
+        <div class="callout mt-16" id="score-note"></div>
+
+        <div id="phone-card" class="mt-24" style="border-top:1px solid var(--line); padding-top:18px;">
+          <h3>Want a counsellor to call you?</h3>
+          <p class="small muted">Optional. Your score stays visible either way. The counsellor gets a brief of your answers, so you do not repeat yourself.</p>
+          <label for="phone">Phone number</label>
+          <input type="tel" id="phone" placeholder="10-digit mobile number">
+          <button class="btn" id="phone-btn">Request a call</button>
+          <p class="small hidden mt-8" id="phone-done" style="color:var(--ok); font-family:var(--mono);">Saved. In this concept, this creates a counsellor brief. <a href="counsellor.html">See the brief</a>.</p>
         </div>
-        <p class="mt-16" id="score-explain"></p>
-        <h3 class="mt-16">Your next 3 steps</h3>
-        <div id="score-steps"></div>
-        <div class="callout mt-16 small" id="score-note"></div>
       </div>
 
-      <div class="card mt-16 hidden" id="phone-card">
-        <h3>Want a counsellor to call you?</h3>
-        <p class="muted small">Optional. Your score stays visible either way. A counsellor gets a short brief of your answers before the call, so you do not have to repeat yourself.</p>
-        <label for="phone">Phone number</label>
-        <input type="tel" id="phone" placeholder="10-digit mobile number">
-        <button class="btn" id="phone-btn">Request a call</button>
-        <p class="small muted mt-8 hidden" id="phone-done" style="color:var(--ok);">Saved. In this concept, this is where a counsellor brief would be created. <a href="counsellor.html">See the counsellor brief</a>.</p>
-      </div>
-
-      <div class="card mt-16">
+      <div class="mt-24" style="border-top:1px solid var(--line); padding-top:18px;">
         <h3>How the score works</h3>
-        <p class="muted small">A simple points model: experience up to 30 points, English test up to 25, salary band up to 15, timeline up to 15, and a country-role demand weight up to 15. The points and weights are visible in the code, not hidden. In this concept the explanation text is written by AI from those points, then checked by a counsellor.</p>
+        <p class="small muted">A visible points model: experience up to 30, English test up to 25, salary band up to 15, timeline up to 15, country-role demand up to 15. The weights are in the code, not hidden. The explanation text is drafted by AI from those points, then checked by a counsellor.</p>
       </div>
     </div>
   </div>
 </section>
 
-<div id="footer"></div>
+<div class="wrap" id="footer"></div>
 <script src="assets/data.js"></script>
 <script src="assets/app.js"></script>
 <script>
@@ -134,9 +130,9 @@
       + COUNTRY_WEIGHT[country];
 
     document.getElementById("score-num").textContent = score;
-    var band = score >= 75 ? "Strong profile for " + COUNTRY_NAME[country] + "."
-      : score >= 55 ? "Workable profile for " + COUNTRY_NAME[country] + ", with gaps to close."
-      : "Early stage for " + COUNTRY_NAME[country] + ". A plan matters more than speed.";
+    var band = score >= 75 ? "Strong profile for " + COUNTRY_NAME[country]
+      : score >= 55 ? "Workable profile for " + COUNTRY_NAME[country] + ", gaps to close"
+      : "Early stage for " + COUNTRY_NAME[country];
     document.getElementById("score-band").textContent = band;
 
     var gaps = [];
@@ -158,14 +154,13 @@
     var stepsEl = document.getElementById("score-steps");
     stepsEl.innerHTML = "";
     steps.forEach(function (s, i) {
-      stepsEl.innerHTML += '<div class="li"><span>' + (i + 1) + ". " + s + "</span></div>";
+      stepsEl.innerHTML += '<div class="num-row" style="padding:10px 0;"><span class="no">' + (i + 1) + '</span><div class="tx"><p style="color:var(--ink);">' + s + "</p></div></div>";
     });
 
     document.getElementById("score-note").textContent =
       "Honest note: job-search support improves applications and outreach. It cannot promise a job or a visa. Anyone who promises one is selling, not advising.";
 
     document.getElementById("score-card").classList.remove("hidden");
-    document.getElementById("phone-card").classList.remove("hidden");
     document.getElementById("score-card").scrollIntoView({ behavior: "smooth", block: "nearest" });
   });
 

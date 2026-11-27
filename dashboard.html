@@ -5,64 +5,68 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Client Dashboard · Job Search Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Inter:wght@400;600;650&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 </head>
-<body data-page="dashboard">
-<div class="ribbon">Concept project &nbsp;·&nbsp; <b>All data on this site is sample data</b> &nbsp;·&nbsp; Not a Y-Axis product</div>
-<nav class="nav" id="nav"></nav>
+<body data-page="dashboard" data-shell="app">
+<div class="ribbon">Concept project &nbsp;/&nbsp; <b>All data is sample data</b> &nbsp;/&nbsp; Not a Y-Axis product</div>
+<div class="app">
+<aside class="side" id="nav"></aside>
+<main class="main">
 
-<header class="wrap section">
-  <h1>Client dashboard</h1>
-  <p class="lead">What a paying client sees when they log in: every application, its stage, and what is stuck. No chasing on WhatsApp for a status.</p>
-  <div class="mt-16">
+<div class="pagehead">
+  <div>
+    <p class="crumb">Client / Dashboard</p>
+    <h1 id="ph-title">Client dashboard</h1>
+    <p class="sub">Everything applied on your behalf, its stage, and what is stuck. No chasing on WhatsApp for a status.</p>
+  </div>
+  <div style="min-width:300px;">
     <label for="client-pick" style="margin-top:0;">Viewing as</label>
-    <select id="client-pick" style="max-width:340px;"></select>
+    <select id="client-pick"></select>
   </div>
-</header>
+</div>
 
-<section class="wrap section">
-  <div class="funnel" id="funnel"></div>
+<div class="stats" id="funnel"></div>
+<div class="fbar" id="fbar"></div>
+<p class="small muted mt-8" style="font-family:var(--mono); font-size:11px;" id="fbar-note">Funnel is cumulative: an interview also counts as applied, viewed and replied.</p>
 
-  <div class="grid grid-3 mt-24">
-    <div class="card">
-      <h3>This week</h3>
-      <div class="li"><span>Applications sent</span><b id="wk-applied">-</b></div>
-      <div class="li"><span>Replies received</span><b id="wk-replies">-</b></div>
-      <div class="li"><span>Interviews</span><b id="wk-interviews">-</b></div>
-      <p class="small muted mt-8">Sample week: 18 to 24 Nov 2026.</p>
-    </div>
-    <div class="card" style="grid-column: span 2;" id="expect-card">
-      <h3>What you signed up for</h3>
-      <div class="grid grid-2">
-        <div>
-          <p class="small"><b>What we do</b></p>
-          <p class="small muted">Resume reworked for your target country, applications to relevant openings, recruiter outreach, and interview prep when you get calls.</p>
-          <p class="small mt-8"><b>Service window</b></p>
-          <p class="small muted" id="exp-window">6 months from your start date.</p>
-        </div>
-        <div>
-          <p class="small"><b>What we do not promise</b></p>
-          <p class="small muted">A job offer, an interview count, or a visa outcome. No honest service can promise these.</p>
-          <p class="small mt-8"><b>Refund rule</b></p>
-          <p class="small muted">If we deliver fewer applications than the plan in your agreement within the window, you get a proportional refund. Stated at sale, not discovered later.</p>
-        </div>
-      </div>
+<div class="cols mt-24">
+  <div>
+    <h3 style="font-family:var(--mono); font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink2);">This week · 18 to 24 Nov</h3>
+    <div class="dl mt-8" style="border:none;">
+      <div class="row" style="padding-left:0; padding-right:0;"><span class="k">Applications sent</span><span class="v mono" id="wk-applied">-</span></div>
+      <div class="row" style="padding-left:0; padding-right:0;"><span class="k">Replies received</span><span class="v mono" id="wk-replies">-</span></div>
+      <div class="row" style="padding-left:0; padding-right:0;"><span class="k">In interview or offer</span><span class="v mono" id="wk-interviews">-</span></div>
     </div>
   </div>
-
-  <div class="mt-32 hidden" id="stuck-wrap">
-    <h2>Needs attention: no update in 7+ days</h2>
-    <div class="grid grid-2 mt-16" id="stuck"></div>
+  <div>
+    <h3 style="font-family:var(--mono); font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink2);">What you signed up for</h3>
+    <p class="small mt-8"><b>What we do.</b> <span class="muted">Resume rework, applications to relevant openings, recruiter outreach, interview prep.</span></p>
+    <p class="small"><b>What we do not promise.</b> <span class="muted">A job offer, an interview count, or a visa outcome.</span></p>
+    <p class="small"><b>Service window.</b> <span class="muted" id="exp-window">6 months from start date.</span></p>
+    <p class="small" style="margin-bottom:0;"><b>Refund rule.</b> <span class="muted">Fewer applications than the plan in your agreement, inside the window, means a proportional refund. Stated at sale, not discovered later.</span></p>
   </div>
+</div>
 
-  <div class="mt-32">
-    <h2>All applications</h2>
-    <div class="grid grid-2 mt-16" id="apps"></div>
-  </div>
-</section>
+<div class="mt-32 hidden" id="stuck-wrap">
+  <h2>No update in 7+ days</h2>
+  <div class="tscroll"><table>
+    <thead><tr><th>Role</th><th>Stage</th><th>Applied</th><th>Last update</th><th>Silent for</th></tr></thead>
+    <tbody id="stuck"></tbody>
+  </table></div>
+</div>
+
+<div class="mt-32">
+  <h2>All applications</h2>
+  <div class="tscroll"><table>
+    <thead><tr><th>Role</th><th>Company</th><th>Stage</th><th>Applied</th><th>Last update</th><th>Relevance</th><th>Note</th></tr></thead>
+    <tbody id="apps"></tbody>
+  </table></div>
+</div>
 
 <div id="footer"></div>
+</main>
+</div>
 <script src="assets/data.js"></script>
 <script src="assets/app.js"></script>
 <script>
@@ -77,8 +81,9 @@
 
   function render(clientId) {
     var apps = JSS.appsFor(clientId);
+    var client = JSS.clientById(clientId);
+    document.getElementById("ph-title").textContent = client.name + " · " + client.target;
 
-    // funnel
     var counts = {};
     JSS.STAGES.forEach(function (s) { counts[s] = 0; });
     apps.forEach(function (a) {
@@ -86,49 +91,59 @@
         if (JSS.STAGES.indexOf(a.stage) >= JSS.STAGES.indexOf(s)) counts[s]++;
       });
     });
+
     var f = document.getElementById("funnel");
     f.innerHTML = "";
-    JSS.STAGES.forEach(function (s) {
-      f.innerHTML += '<div class="step"><div class="n">' + counts[s] + '</div><div class="t">' + s + "</div></div>";
+    JSS.STAGES.forEach(function (s, i) {
+      f.innerHTML += '<div class="stat"><div class="n">' + counts[s] + '</div><div class="l">' + s + "</div></div>";
     });
 
-    // this week (sample: applied or updated in last 7 days)
+    var total = Math.max(counts["Applied"], 1);
+    var fb = document.getElementById("fbar");
+    fb.innerHTML = "";
+    JSS.STAGES.forEach(function (s, i) {
+      var w = Math.max((counts[s] / total) * 100, 2);
+      fb.innerHTML += '<span class="s' + i + '" style="width:' + w + '%" title="' + s + ": " + counts[s] + '"></span>';
+    });
+
     document.getElementById("wk-applied").textContent = apps.filter(function (a) { return JSS.daysSince(a.appliedOn) <= 7; }).length;
     document.getElementById("wk-replies").textContent = apps.filter(function (a) { return ["Reply", "Interview", "Offer"].indexOf(a.stage) !== -1 && JSS.daysSince(a.lastUpdate) <= 7; }).length;
     document.getElementById("wk-interviews").textContent = apps.filter(function (a) { return ["Interview", "Offer"].indexOf(a.stage) !== -1; }).length;
 
-    var client = JSS.clientById(clientId);
     document.getElementById("exp-window").textContent = client.package.replace("Job Search, ", "") + " from your start date.";
 
-    // stuck
     var stuck = apps.filter(function (a) { return a.stage !== "Offer" && JSS.daysSince(a.lastUpdate) > 7; });
     var sw = document.getElementById("stuck-wrap");
     var se = document.getElementById("stuck");
     se.innerHTML = "";
     if (stuck.length) {
       sw.classList.remove("hidden");
-      stuck.forEach(function (a) { se.innerHTML += appCard(a, true); });
+      stuck.forEach(function (a) {
+        se.innerHTML += '<tr class="stuck"><td><b>' + a.role + '</b><div class="sub">' + a.company + " · " + a.country + '</div></td>'
+          + "<td>" + JSS.tagFor(a.stage) + "</td>"
+          + '<td class="mono">' + JSS.fmtDate(a.appliedOn) + '</td>'
+          + '<td class="mono">' + JSS.fmtDate(a.lastUpdate) + '</td>'
+          + '<td><span class="tag warn">' + JSS.daysSince(a.lastUpdate) + " days</span></td></tr>";
+      });
     } else {
       sw.classList.add("hidden");
     }
 
-    // all apps
     var ae = document.getElementById("apps");
     ae.innerHTML = "";
-    apps.forEach(function (a) { ae.innerHTML += appCard(a, false); });
-  }
-
-  function appCard(a, highlightStuck) {
-    var stuck = JSS.daysSince(a.lastUpdate) > 7 && a.stage !== "Offer";
-    var rel = a.relevance < 70 ? '<span class="badge warn">Relevance ' + a.relevance + " · flagged, kept</span>"
-      : '<span class="badge">Relevance ' + a.relevance + "</span>";
-    return '<div class="card app-card">'
-      + '<div class="row"><span class="role">' + a.role + '</span>' + JSS.badgeFor(a.stage) + "</div>"
-      + '<div class="row"><span class="muted small">' + a.company + " · " + a.country + "</span>" + rel + "</div>"
-      + '<div class="small muted">Applied ' + JSS.fmtDate(a.appliedOn) + " · last update " + JSS.fmtDate(a.lastUpdate)
-      + (stuck ? ' <span class="badge warn">No update in ' + JSS.daysSince(a.lastUpdate) + " days</span>" : "") + "</div>"
-      + '<div class="small">' + a.note + "</div>"
-      + "</div>";
+    apps.forEach(function (a) {
+      var isStuck = a.stage !== "Offer" && JSS.daysSince(a.lastUpdate) > 7;
+      var rel = a.relevance < 70
+        ? '<span class="tag warn">' + a.relevance + " · flagged</span>"
+        : '<span class="tag">' + a.relevance + "</span>";
+      ae.innerHTML += "<tr" + (isStuck ? ' class="stuck"' : "") + '><td><b>' + a.role + "</b></td>"
+        + '<td>' + a.company + '<div class="sub">' + a.country + "</div></td>"
+        + "<td>" + JSS.tagFor(a.stage) + "</td>"
+        + '<td class="mono">' + JSS.fmtDate(a.appliedOn) + "</td>"
+        + '<td class="mono">' + JSS.fmtDate(a.lastUpdate) + (isStuck ? ' <span class="tag warn">' + JSS.daysSince(a.lastUpdate) + "d</span>" : "") + "</td>"
+        + "<td>" + rel + "</td>"
+        + '<td class="sub">' + a.note + "</td></tr>";
+    });
   }
 
   pick.addEventListener("change", function () { render(pick.value); });

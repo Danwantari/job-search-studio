@@ -1,58 +1,62 @@
-/* Shared layout + helpers. */
+/* Shared layout: renders nav (public top bar or app sidebar) + footer. */
 (function () {
   var page = document.body.getAttribute("data-page") || "";
+  var shell = document.body.getAttribute("data-shell") || "public";
+
+  var links = [
+    ["index.html", "Home", "home", "Concept"],
+    ["check.html", "Free Profile Check", "check", "Concept"],
+    ["dashboard.html", "Client Dashboard", "dashboard", "Client"],
+    ["report.html", "Weekly Report", "report", "Client"],
+    ["ops.html", "Ops Dashboard", "ops", "Team"],
+    ["counsellor.html", "Counsellor Brief", "counsellor", "Team"]
+  ];
 
   var nav = document.getElementById("nav");
-  if (nav) {
-    var links = [
-      ["index.html", "Home", "home"],
-      ["check.html", "Free Profile Check", "check"],
-      ["dashboard.html", "Client Dashboard", "dashboard"],
-      ["report.html", "Weekly Report", "report"],
-      ["ops.html", "Ops Dashboard", "ops"],
-      ["counsellor.html", "Counsellor Brief", "counsellor"]
-    ];
-    var html = '<div class="nav-inner"><a class="brand" href="index.html">Job Search <span>Studio</span></a><div class="nav-links">';
+  if (nav && shell === "public") {
+    var html = '<a class="brand" href="index.html"><i></i>Job Search Studio</a><div class="top-links">';
     links.forEach(function (l) {
       html += '<a href="' + l[0] + '"' + (page === l[2] ? ' class="active"' : "") + ">" + l[1] + "</a>";
     });
-    html += "</div></div>";
-    nav.innerHTML = html;
+    nav.innerHTML = html + "</div>";
+  }
+
+  if (nav && shell === "app") {
+    var shtml = '<a class="brand" href="index.html"><i></i>Job Search Studio</a>';
+    var groups = [];
+    links.forEach(function (l) { if (groups.indexOf(l[3]) === -1) groups.push(l[3]); });
+    groups.forEach(function (g) {
+      shtml += '<div class="side-group">' + g + "</div>";
+      links.forEach(function (l) {
+        if (l[3] === g) shtml += '<a href="' + l[0] + '"' + (page === l[2] ? ' class="active"' : "") + ">" + l[1] + "</a>";
+      });
+    });
+    shtml += '<div class="side-foot">Concept build<br>Sample data only<br>Not a Y-Axis product</div>';
+    nav.innerHTML = shtml;
   }
 
   var footer = document.getElementById("footer");
   if (footer) {
     footer.innerHTML =
-      '<div class="wrap"><div class="footer">' +
-      "<p><b>Job Search Studio</b> is a concept project for a Y-Axis product interview. It is not a Y-Axis product and uses no Y-Axis material.</p>" +
-      "<p>Every person, company, number and metric on this site is <b>sample data</b>. AI features here only draft; a consultant always reviews.</p>" +
-      "</div></div>";
+      '<div class="footer">' +
+      "<p>Job Search Studio. Concept project for a product interview. Not a Y-Axis product; no Y-Axis material used.</p>" +
+      "<p>All people, companies and numbers are sample data. AI only drafts; a consultant reviews.</p>" +
+      "</div>";
   }
 
-  JSS.clientById = function (id) {
-    return JSS.clients.find(function (c) { return c.id === id; });
-  };
-  JSS.appsFor = function (id) {
-    return JSS.applications.filter(function (a) { return a.clientId === id; });
-  };
-  JSS.daysSince = function (dateStr) {
-    return JSS.daysBetween(dateStr, JSS.TODAY);
-  };
-  JSS.fmtDate = function (dateStr) {
-    var d = new Date(dateStr);
-    return d.toLocaleDateString("en-IN", { day: "numeric", month: "short" });
-  };
-  JSS.badgeFor = function (stage) {
-    var cls = "badge";
+  JSS.clientById = function (id) { return JSS.clients.find(function (c) { return c.id === id; }); };
+  JSS.appsFor = function (id) { return JSS.applications.filter(function (a) { return a.clientId === id; }); };
+  JSS.daysSince = function (d) { return JSS.daysBetween(d, JSS.TODAY); };
+  JSS.fmtDate = function (d) { return new Date(d).toLocaleDateString("en-IN", { day: "numeric", month: "short" }); };
+  JSS.tagFor = function (stage) {
+    var cls = "tag";
     if (stage === "Interview" || stage === "Offer") cls += " ok";
-    else if (stage === "Reply") cls += " accent";
+    else if (stage === "Reply") cls += " acc";
     return '<span class="' + cls + '">' + stage + "</span>";
   };
   JSS.replyRate = function (apps) {
     if (!apps.length) return 0;
-    var replied = apps.filter(function (a) {
-      return ["Reply", "Interview", "Offer"].indexOf(a.stage) !== -1;
-    }).length;
-    return Math.round((replied / apps.length) * 100);
+    var r = apps.filter(function (a) { return ["Reply", "Interview", "Offer"].indexOf(a.stage) !== -1; }).length;
+    return Math.round((r / apps.length) * 100);
   };
 })();
