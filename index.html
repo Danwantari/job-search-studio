@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Job Search Studio - concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Inter:wght@400;600;650&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="home">
+<div class="ribbon">Concept project &nbsp;·&nbsp; <b>All data on this site is sample data</b> &nbsp;·&nbsp; Not a Y-Axis product</div>
+<nav class="nav" id="nav"></nav>
+
+<header class="wrap section">
+  <p class="small muted" style="margin-bottom:10px;">A trust-first redesign of an overseas job-search service</p>
+  <h1>Clients should see their job search, not wait for it.</h1>
+  <p class="lead">Job Search Studio shows every client what was applied, what replied, and what happens next. Expectations are set before payment, and the team measures reply rates and refunds instead of hoping for good reviews.</p>
+  <a class="btn" href="check.html">Try the free profile check</a>
+  <a class="btn secondary" href="dashboard.html" style="margin-left:10px;">See the client dashboard</a>
+</header>
+
+<section class="wrap section">
+  <h2>What is broken today</h2>
+  <div class="grid grid-3 mt-16">
+    <div class="card">
+      <h3>Clients wait in the dark</h3>
+      <p class="muted small">After payment, most clients only get a weekly call. Between updates they cannot see what was applied or where it stands, so they chase on WhatsApp and lose trust.</p>
+    </div>
+    <div class="card">
+      <h3>Expectations are set by sales, not by the service</h3>
+      <p class="muted small">Clients hear "we will get you a job". The service is effort-based: applications, outreach and interview prep. The gap between the two is where refund fights start.</p>
+    </div>
+    <div class="card">
+      <h3>The team has no early warning</h3>
+      <p class="muted small">A client with zero replies at week 4 is heading for a refund request. Nobody flags it early, so the first conversation about it is the angry one.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section">
+  <h2>What this concept changes</h2>
+  <div class="grid grid-2 mt-16">
+    <div class="card">
+      <h3>1. Free profile check before anything is asked</h3>
+      <p class="muted small">A visitor answers 6 questions and sees a score and 3 next steps first. We ask for a phone number only after they see value. <a href="check.html">Open the profile check</a>.</p>
+    </div>
+    <div class="card">
+      <h3>2. A client dashboard with an expectations card</h3>
+      <p class="muted small">Every application is a card with a stage badge. One card states plainly what we do, what we do not promise, the service window and the refund rule. <a href="dashboard.html">Open the dashboard</a>.</p>
+    </div>
+    <div class="card">
+      <h3>3. A weekly report the client can actually read</h3>
+      <p class="muted small">AI drafts the week's summary from real activity. A consultant reviews and approves it before the client sees it. <a href="report.html">Open the weekly report</a>.</p>
+    </div>
+    <div class="card">
+      <h3>4. An ops dashboard that watches trust metrics</h3>
+      <p class="muted small">Reply rate per client, days stuck in a stage, lead-to-call time, call-to-paid conversion, refund requests, and a rule-based flag when a client has zero replies at week 4. <a href="ops.html">Open the ops dashboard</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section">
+  <h2>Where AI is used, and where it is not</h2>
+  <div class="card mt-16">
+    <div class="ai-label">Rule: AI drafts, a consultant reviews. AI never decides.</div>
+    <div class="li"><span>Profile check explanation and next steps</span><span class="badge accent">AI draft, counsellor reviewed</span></div>
+    <div class="li"><span>Counsellor brief before the first call</span><span class="badge accent">AI draft, counsellor reviewed</span></div>
+    <div class="li"><span>Weekly client report</span><span class="badge accent">AI draft, consultant approved</span></div>
+    <div class="li"><span>Application relevance score with the reason shown</span><span class="badge accent">AI scores, low scores flagged not removed</span></div>
+    <div class="li"><span>Zero-reply week-4 early warning</span><span class="badge">Plain rule, not AI</span></div>
+  </div>
+</section>
+
+<div id="footer"></div>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

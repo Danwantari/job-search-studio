@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ops Dashboard · Job Search Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Inter:wght@400;600;650&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="ops">
+<div class="ribbon">Concept project &nbsp;·&nbsp; <b>All data on this site is sample data</b> &nbsp;·&nbsp; Not a Y-Axis product</div>
+<nav class="nav" id="nav"></nav>
+
+<header class="wrap section">
+  <h1>Ops dashboard</h1>
+  <p class="lead">What the delivery team watches every morning. The point is simple: catch a failing client relationship weeks before it becomes a refund fight.</p>
+</header>
+
+<section class="wrap section">
+  <div class="grid grid-4" id="topline"></div>
+
+  <div class="mt-32">
+    <h2>Early warnings</h2>
+    <p class="small muted">Plain rules, not AI. A flag means a human should look today.</p>
+    <div class="grid grid-2 mt-16" id="warnings"></div>
+  </div>
+
+  <div class="mt-32">
+    <h2>Per client</h2>
+    <div class="mt-16" style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr><th>Client</th><th>Counsellor</th><th>Apps sent</th><th>Reply rate</th><th>Stuck 7+ days</th><th>Refund request</th><th>Flag</th></tr>
+        </thead>
+        <tbody id="client-rows"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="mt-32">
+    <h2>Funnel health</h2>
+    <div class="grid grid-3 mt-16" id="funnel-health"></div>
+  </div>
+</section>
+
+<div id="footer"></div>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  var clients = JSS.clients, apps = JSS.applications;
+
+  // topline
+  var paid = clients.filter(function (c) { return c.paidDate; });
+  var leadToCall = clients.map(function (c) { return JSS.daysBetween(c.leadDate, c.firstCallDate); });
+  var avgLeadToCall = (leadToCall.reduce(function (a, b) { return a + b; }, 0) / leadToCall.length).toFixed(1);
+  var callToPaid = Math.round((paid.length / clients.length) * 100);
+  var refunds = clients.filter(function (c) { return c.refundRequest; }).length;
+  var totalReplies = apps.filter(function (a) { return ["Reply", "Interview", "Offer"].indexOf(a.stage) !== -1; }).length;
+  var overallRate = Math.round((totalReplies / apps.length) * 100);
+
+  var tl = document.getElementById("topline");
+  [["Lead to first call", avgLeadToCall + " days", "Average across " + clients.length + " sample leads"],
+   ["Call to paid", callToPaid + "%", paid.length + " of " + clients.length + " sample leads converted"],
+   ["Overall reply rate", overallRate + "%", totalReplies + " of " + apps.length + " applications replied"],
+   ["Open refund requests", refunds, refunds ? "Needs a decision this week" : "None open"]]
+  .forEach(function (s) {
+    tl.innerHTML += '<div class="card"><div class="stat">' + s[1] + '</div><div class="stat-label">' + s[0] + '</div><p class="small muted mt-8">' + s[2] + "</p></div>";
+  });
+
+  // per client + warnings
+  var rows = "", warnings = "";
+  clients.forEach(function (c) {
+    var ca = JSS.appsFor(c.id);
+    var stuck = ca.filter(function (a) { return a.stage !== "Offer" && JSS.daysSince(a.lastUpdate) > 7; }).length;
+    var rate = JSS.replyRate(ca);
+    var weeksIn = c.paidDate ? Math.floor(JSS.daysSince(c.paidDate) / 7) : null;
+    var zeroReplyAtW4 = c.paidDate && weeksIn >= 4 && rate === 0;
+    var flag = zeroReplyAtW4 ? '<span class="badge warn">Zero replies at week ' + weeksIn + "</span>"
+      : (stuck ? '<span class="badge warn">' + stuck + " stuck</span>" : '<span class="badge ok">On track</span>');
+
+    rows += "<tr><td><b>" + c.name + "</b><br><span class='small muted'>" + c.role + " · " + c.target + "</span></td>"
+      + "<td>" + c.counsellor + "</td><td>" + ca.length + "</td><td>" + rate + "%</td><td>" + stuck + "</td>"
+      + "<td>" + (c.refundRequest ? '<span class="badge warn">Open</span>' : '<span class="badge">None</span>') + "</td>"
+      + "<td>" + flag + "</td></tr>";
+
+    if (zeroReplyAtW4) {
+      warnings += '<div class="card"><div class="rule-label">Rule-based check, not AI</div><h3>' + c.name + ": zero replies at week " + weeksIn + "</h3>"
+        + '<p class="small muted">Rule: if a paying client has no replies by week 4, flag. ' + ca.length + ' applications out, none replied. '
+        + "Suggested action: counsellor calls this week with an honest review of profile, targets and relevance rules, before the client asks for a refund.</p></div>";
+    }
+    if (c.refundRequest) {
+      warnings += '<div class="card"><div class="rule-label">Rule-based check, not AI</div><h3>' + c.name + ": refund request open</h3>"
+        + '<p class="small muted">Rule: any open refund request stays on this list until resolved. Check the agreement plan against delivered applications and decide in the service window, not after it.</p></div>';
+    }
+  });
+  document.getElementById("client-rows").innerHTML = rows;
+  document.getElementById("warnings").innerHTML = warnings || '<div class="card"><p class="muted small">No flags today.</p></div>';
+
+  // funnel health across all applications
+  var fh = document.getElementById("funnel-health");
+  var byStage = {};
+  JSS.STAGES.forEach(function (s) { byStage[s] = 0; });
+  apps.forEach(function (a) {
+    JSS.STAGES.forEach(function (s) {
+      if (JSS.STAGES.indexOf(a.stage) >= JSS.STAGES.indexOf(s)) byStage[s]++;
+    });
+  });
+  [["Applied", byStage["Applied"], "All applications sent"],
+   ["Replied", byStage["Reply"], overallRate + "% of applications get any reply"],
+   ["Interview or offer", byStage["Interview"], "Where client trust is actually built"]]
+  .forEach(function (s) {
+    fh.innerHTML += '<div class="card"><div class="stat">' + s[1] + '</div><div class="stat-label">' + s[0] + '</div><p class="small muted mt-8">' + s[2] + "</p></div>";
+  });
+})();
+</script>
+</body>
+</html>

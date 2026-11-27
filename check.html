@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Profile Check · Job Search Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Inter:wght@400;600;650&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="check">
+<div class="ribbon">Concept project &nbsp;·&nbsp; <b>All data on this site is sample data</b> &nbsp;·&nbsp; Not a Y-Axis product</div>
+<nav class="nav" id="nav"></nav>
+
+<header class="wrap section">
+  <h1>Free profile check</h1>
+  <p class="lead">Six questions. You see your score and your next steps first. We ask for your phone number only if you want a counsellor to call.</p>
+</header>
+
+<section class="wrap section">
+  <div class="grid grid-2">
+    <div class="card">
+      <h3>Your details</h3>
+      <form id="check-form">
+        <label for="q-role">Your role</label>
+        <select id="q-role">
+          <option>Mechanical Engineer</option>
+          <option>Software Engineer</option>
+          <option>Business Analyst</option>
+          <option>Civil Engineer</option>
+          <option>Digital Marketer</option>
+          <option>Nurse</option>
+          <option>Accountant</option>
+        </select>
+
+        <label for="q-years">Years of experience</label>
+        <select id="q-years">
+          <option value="0">0 to 1 years</option>
+          <option value="1">1 to 3 years</option>
+          <option value="2" selected>4 to 6 years</option>
+          <option value="3">7 to 10 years</option>
+          <option value="4">More than 10 years</option>
+        </select>
+
+        <label for="q-country">Target country</label>
+        <select id="q-country">
+          <option value="de" selected>Germany</option>
+          <option value="ca">Canada</option>
+          <option value="au">Australia</option>
+          <option value="uk">United Kingdom</option>
+        </select>
+
+        <label for="q-english">English test score</label>
+        <select id="q-english">
+          <option value="0">Not taken yet</option>
+          <option value="1">IELTS below 6.0</option>
+          <option value="2" selected>IELTS 6.0 to 7.0</option>
+          <option value="3">IELTS 7.5 or higher</option>
+        </select>
+
+        <label for="q-salary">Current salary band</label>
+        <select id="q-salary">
+          <option value="0">Below Rs 6 lakh</option>
+          <option value="1" selected>Rs 6 to 12 lakh</option>
+          <option value="2">Rs 12 to 18 lakh</option>
+          <option value="3">Above Rs 18 lakh</option>
+        </select>
+
+        <label for="q-timeline">When do you want to move?</label>
+        <select id="q-timeline">
+          <option value="2" selected>Within 3 months</option>
+          <option value="1">In 3 to 6 months</option>
+          <option value="0">Just exploring</option>
+        </select>
+
+        <button type="submit" class="btn">See my score</button>
+      </form>
+    </div>
+
+    <div>
+      <div class="card hidden" id="score-card">
+        <div class="ai-label">Drafted by AI, reviewed by a counsellor before it is shared</div>
+        <div class="score-card">
+          <div><span class="score-num" id="score-num">0</span><span class="score-of"> / 100</span></div>
+          <div>
+            <h3 id="score-title">Your readiness score</h3>
+            <p class="muted small" id="score-band"></p>
+          </div>
+        </div>
+        <p class="mt-16" id="score-explain"></p>
+        <h3 class="mt-16">Your next 3 steps</h3>
+        <div id="score-steps"></div>
+        <div class="callout mt-16 small" id="score-note"></div>
+      </div>
+
+      <div class="card mt-16 hidden" id="phone-card">
+        <h3>Want a counsellor to call you?</h3>
+        <p class="muted small">Optional. Your score stays visible either way. A counsellor gets a short brief of your answers before the call, so you do not have to repeat yourself.</p>
+        <label for="phone">Phone number</label>
+        <input type="tel" id="phone" placeholder="10-digit mobile number">
+        <button class="btn" id="phone-btn">Request a call</button>
+        <p class="small muted mt-8 hidden" id="phone-done" style="color:var(--ok);">Saved. In this concept, this is where a counsellor brief would be created. <a href="counsellor.html">See the counsellor brief</a>.</p>
+      </div>
+
+      <div class="card mt-16">
+        <h3>How the score works</h3>
+        <p class="muted small">A simple points model: experience up to 30 points, English test up to 25, salary band up to 15, timeline up to 15, and a country-role demand weight up to 15. The points and weights are visible in the code, not hidden. In this concept the explanation text is written by AI from those points, then checked by a counsellor.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="footer"></div>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  var COUNTRY_WEIGHT = { de: 14, ca: 12, au: 11, uk: 10 };
+  var COUNTRY_NAME = { de: "Germany", ca: "Canada", au: "Australia", uk: "the United Kingdom" };
+
+  document.getElementById("check-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var role = document.getElementById("q-role").value;
+    var years = parseInt(document.getElementById("q-years").value, 10);
+    var country = document.getElementById("q-country").value;
+    var english = parseInt(document.getElementById("q-english").value, 10);
+    var salary = parseInt(document.getElementById("q-salary").value, 10);
+    var timeline = parseInt(document.getElementById("q-timeline").value, 10);
+
+    var score = [0, 10, 22, 27, 30][years]
+      + [0, 10, 18, 25][english]
+      + [4, 9, 12, 15][salary]
+      + [4, 9, 15][timeline]
+      + COUNTRY_WEIGHT[country];
+
+    document.getElementById("score-num").textContent = score;
+    var band = score >= 75 ? "Strong profile for " + COUNTRY_NAME[country] + "."
+      : score >= 55 ? "Workable profile for " + COUNTRY_NAME[country] + ", with gaps to close."
+      : "Early stage for " + COUNTRY_NAME[country] + ". A plan matters more than speed.";
+    document.getElementById("score-band").textContent = band;
+
+    var gaps = [];
+    if (english < 2) gaps.push("your English score");
+    if (years < 2) gaps.push("your experience band");
+    var gapText = gaps.length ? " The main thing holding the score back is " + gaps.join(" and ") + "." : " No single factor is dragging the score down.";
+
+    document.getElementById("score-explain").textContent =
+      "As a " + role + " aiming for " + COUNTRY_NAME[country] + ", your score is driven mostly by experience and English." + gapText +
+      " This is a readiness estimate for job-search support, not a visa decision.";
+
+    var steps = [];
+    if (english < 2) steps.push("Book an English test date and target IELTS 7.0. It is the fastest points gain.");
+    steps.push("Rework your resume for " + COUNTRY_NAME[country] + " formats and keywords. Recruiters there scan differently.");
+    steps.push("Shortlist 15 real openings for " + role + " in " + COUNTRY_NAME[country] + " and check each against your profile before applying.");
+    if (timeline === 2) steps.unshift("Your timeline is tight. Start document collection this week, not after applications.");
+    steps = steps.slice(0, 3);
+
+    var stepsEl = document.getElementById("score-steps");
+    stepsEl.innerHTML = "";
+    steps.forEach(function (s, i) {
+      stepsEl.innerHTML += '<div class="li"><span>' + (i + 1) + ". " + s + "</span></div>";
+    });
+
+    document.getElementById("score-note").textContent =
+      "Honest note: job-search support improves applications and outreach. It cannot promise a job or a visa. Anyone who promises one is selling, not advising.";
+
+    document.getElementById("score-card").classList.remove("hidden");
+    document.getElementById("phone-card").classList.remove("hidden");
+    document.getElementById("score-card").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+
+  document.getElementById("phone-btn").addEventListener("click", function () {
+    document.getElementById("phone-done").classList.remove("hidden");
+  });
+})();
+</script>
+</body>
+</html>

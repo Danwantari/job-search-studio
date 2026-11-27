@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Counsellor Brief · Job Search Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Inter:wght@400;600;650&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="counsellor">
+<div class="ribbon">Concept project &nbsp;·&nbsp; <b>All data on this site is sample data</b> &nbsp;·&nbsp; Not a Y-Axis product</div>
+<nav class="nav" id="nav"></nav>
+
+<header class="wrap section">
+  <h1>Counsellor brief</h1>
+  <p class="lead">What a counsellor sees 2 minutes before the first call, pre-filled from the free profile check. The client never has to repeat their answers.</p>
+</header>
+
+<section class="wrap section">
+  <div class="grid grid-2">
+    <div class="card">
+      <div class="ai-label">Drafted by AI from the profile check, reviewed by the counsellor</div>
+      <h3>Sample lead: profile check from this morning</h3>
+      <div class="li"><span>Role</span><b id="b-role"></b></div>
+      <div class="li"><span>Experience</span><b id="b-years"></b></div>
+      <div class="li"><span>Target country</span><b id="b-country"></b></div>
+      <div class="li"><span>English test</span><b id="b-english"></b></div>
+      <div class="li"><span>Current salary</span><b id="b-salary"></b></div>
+      <div class="li"><span>Timeline</span><b id="b-timeline"></b></div>
+      <div class="li"><span>Readiness score</span><b id="b-score"></b></div>
+    </div>
+
+    <div>
+      <div class="card">
+        <h3>Suggested call plan</h3>
+        <div class="li"><span>1. Confirm the goal and the 3-month timeline. Tight, so set expectations on pace early.</span></div>
+        <div class="li"><span>2. Walk through the score and the one honest gap. No overselling.</span></div>
+        <div class="li"><span>3. Show what the client dashboard looks like, including the expectations card, before any package talk.</span></div>
+        <div class="li"><span>4. If they ask "will you get me a job", answer with what the service does and does not promise. It is on the dashboard they will see every week.</span></div>
+      </div>
+
+      <div class="card mt-16">
+        <h3>Likely questions this lead will ask</h3>
+        <div class="li"><span>"How long until I get interviews?"</span><span class="badge">Prepare honest range</span></div>
+        <div class="li"><span>"What does it cost?"</span><span class="badge">Show package + refund rule</span></div>
+        <div class="li"><span>"Why was my cousin rejected?"</span><span class="badge">Explain relevance rules</span></div>
+      </div>
+
+      <div class="callout mt-16 small">
+        Why this page exists: the first call sets the tone for the whole relationship. A brief written from the client's own answers beats a cold script, and the counsellor still decides what to say. AI only organised what the client already told us.
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="footer"></div>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  var p = JSS.sampleProfile;
+  document.getElementById("b-role").textContent = p.role;
+  document.getElementById("b-years").textContent = p.years;
+  document.getElementById("b-country").textContent = p.country;
+  document.getElementById("b-english").textContent = p.english;
+  document.getElementById("b-salary").textContent = p.salary;
+  document.getElementById("b-timeline").textContent = p.timeline;
+  document.getElementById("b-score").textContent = "76 / 100 (sample)";
+})();
+</script>
+</body>
+</html>
